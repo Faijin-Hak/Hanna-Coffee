@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barako & Co. — Batangas Coffeehouse</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bark: #2b1a14;
+      --coffee: #4a2c20;
+      --kraft: #ece1cd;
+      --kraft-dk: #ddccac;
+      --rust: #bd5b32;
+      --gold: #c69a3c;
+      --leaf: #4d5d3a;
+      --cream: #faf5ea;
+      --ink: #241510;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--kraft);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- NAV ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6vw;
+      background: rgba(236, 225, 205, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(43, 26, 20, 0.12);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--bark);
+    }
+
+    .logo .bean {
+      width: 22px;
+      height: 28px;
+      background: var(--rust);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      transform: rotate(-15deg);
+    }
+
+    .logo .bean::after {
+      content: "";
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      width: 2px;
+      height: 84%;
+      background: var(--bark);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--coffee);
+      font-weight: 600;
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    nav a:hover {
+      border-color: var(--rust);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 100px;
+      background: var(--bark);
+      color: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      padding: 0 6vw;
+      background: radial-gradient(ellipse at 78% 30%, rgba(198, 154, 60, 0.18), transparent 55%), var(--kraft);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--rust);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+      color: var(--bark);
+      line-height: 0.98;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rust);
+      font-weight: 400;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--coffee);
+      max-width: 480px;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: inline-block;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--bark);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--rust);
+    }
+
+    .btn-ghost {
+      border-color: var(--bark);
+      color: var(--bark);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bark);
+      color: var(--cream);
+    }
+
+    /* ---------- HERO IMAGE CAROUSEL (replaces the CSS cup icon) ---------- */
+    .cup-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: auto;
+    }
+
+    .hero-carousel {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 16 / 10;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(43, 26, 20, 0.22);
+      border: 1.5px solid var(--kraft-dk);
+      background: var(--kraft-dk);
+    }
+
+    .hero-carousel .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .hero-carousel .slide.active {
+      opacity: 1;
+    }
+
+    .hero-carousel .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-carousel .dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .hero-carousel .dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(250, 245, 234, 0.5);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .hero-carousel .dots span.active {
+      background: var(--cream);
+      transform: scale(1.3);
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 34px;
+      margin-top: 36px;
+      border-top: 1px solid rgba(43, 26, 20, 0.15);
+      padding-top: 22px;
+    }
+
+    .stat b {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      color: var(--bark);
+      display: block;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--coffee);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ---------- SECTION HEADERS ---------- */
+    .section {
+      padding: 100px 6vw;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+
+    .section-head .eyebrow {
+      color: var(--leaf);
+    }
+
+    .section-head .eyebrow::before {
+      background: var(--leaf);
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      color: var(--bark);
+    }
+
+    .section-head p {
+      color: var(--coffee);
+      margin-top: 14px;
+      font-size: 1.02rem;
+    }
+
+    /* ---------- GALLERY (view-only coffee cards with real photos) ---------- */
+    .gallery {
+      background: var(--cream);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 100px;
+      border: 1.5px solid var(--kraft-dk);
+      background: transparent;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--coffee);
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--bark);
+      border-color: var(--bark);
+      color: var(--cream);
+    }
+
+    .coffee-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .coffee-card {
+      background: var(--kraft);
+      border: 1.5px solid var(--kraft-dk);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.25s;
+    }
+
+    .coffee-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(43, 26, 20, 0.12);
+    }
+
+    .coffee-photo {
+      position: relative;
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--kraft-dk), var(--kraft));
+    }
+
+    .coffee-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .coffee-photo .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--coffee);
+      text-align: center;
+      padding: 16px;
+    }
+
+    .coffee-photo .img-fallback .icon {
+      font-size: 2rem;
+      opacity: 0.6;
+    }
+
+    .coffee-photo .img-fallback span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      opacity: 0.65;
+      line-height: 1.4;
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--leaf);
+      color: var(--cream);
+      padding: 3px 9px;
+      border-radius: 100px;
+    }
+
+    .tag.iced {
+      background: #3a6b8a;
+    }
+
+    .coffee-card h3 {
+      font-size: 1.12rem;
+      color: var(--bark);
+      margin-bottom: 6px;
+    }
+
+    .coffee-card p {
+      font-size: 0.83rem;
+      color: var(--coffee);
+      margin-bottom: 14px;
+      min-height: 38px;
+    }
+
+    .price {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--rust);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- MENU (printed list, view only) ---------- */
+    .menu-board {
+      background: var(--bark);
+      color: var(--cream);
+    }
+
+    .menu-board .section-head .eyebrow {
+      color: var(--gold);
+    }
+
+    .menu-board .section-head .eyebrow::before {
+      background: var(--gold);
+    }
+
+    .menu-board .section-head h2 {
+      color: var(--cream);
+    }
+
+    .menu-board .section-head p {
+      color: var(--kraft-dk);
+    }
+
+    .menu-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+
+    .menu-cat {
+      margin-bottom: 38px;
+    }
+
+    .menu-cat h3 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-cat h3::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(250, 245, 234, 0.18);
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px dashed rgba(250, 245, 234, 0.14);
+    }
+
+    .menu-row .mr-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+    }
+
+    .menu-row .mr-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--kraft-dk);
+      margin-top: 2px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .menu-row .mr-price {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ---------- STORY ---------- */
+    .story {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .story-img {
+      aspect-ratio: 4/5;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(198, 154, 60, 0.35), transparent 60%), repeating-linear-gradient(115deg, #3a2419 0 3px, #33201760 3px 7px), var(--coffee);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story h2 {
+      color: var(--bark);
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      margin-bottom: 18px;
+    }
+
+    .story p {
+      color: var(--coffee);
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    /* ---------- LOCATION ---------- */
+    .location {
+      background: var(--kraft);
+    }
+
+    .loc-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .loc-info {
+      background: var(--cream);
+      border-radius: 22px;
+      padding: 34px;
+      border: 1.5px solid var(--kraft-dk);
+    }
+
+    .loc-info h3 {
+      font-size: 1.3rem;
+      color: var(--bark);
+      margin-bottom: 20px;
+    }
+
+    .loc-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+
+    .loc-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bark);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .loc-item b {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--bark);
+      margin-bottom: 2px;
+    }
+
+    .loc-item span {
+      font-size: 0.85rem;
+      color: var(--coffee);
+    }
+
+    .loc-item a.loc-link {
+      font-size: 0.85rem;
+      color: var(--rust);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(189, 91, 50, 0.35);
+    }
+
+    .loc-item a.loc-link:hover {
+      border-color: var(--rust);
+    }
+
+    .map-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid var(--kraft-dk);
+      min-height: 380px;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      border: 0;
+      display: block;
+      filter: sepia(12%) saturate(85%);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--ink);
+      color: var(--kraft-dk);
+      padding: 50px 6vw 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    footer .logo {
+      color: var(--cream);
+    }
+
+    footer .cols {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    footer h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    footer ul {
+      list-style: none;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .follow-list a {
+      text-decoration: none;
+      color: var(--kraft-dk);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+
+    .follow-list a:hover {
+      color: var(--gold);
+    }
+
+    .foot-bottom {
+      width: 100%;
+      border-top: 1px solid rgba(250, 245, 234, 0.1);
+      margin-top: 34px;
+      padding-top: 18px;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width:1080px) {
+      .coffee-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .loc-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width:880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cup-wrap {
+        height: auto;
+        order: -1;
+      }
+
+      .hero-carousel {
+        max-width: 100%;
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .hero-carousel .slide {
+        transition: none;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo"><span class="bean"></span>Hot Coffee&nbsp;&amp;&nbsp;Ice Coffee</div>
+    <nav>
+      <ul>
+        <li><a href="#gallery">Our Coffee</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://www.facebook.com/YOUR-PAGE-NAME" target="_blank" rel="noopener">Visit Us</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Talayan Maguindanao 2026</div>
+        <h1>The taste of barako,<br><em>the strength of morning.</em></h1>
+        <p>Freshly ground kapeng barako from the coffee fields of . Every cup, brewed with care — no shortcuts,
+          no bitterness left behind.</p>
+        <div class="hero-cta">
+          <a href="#gallery" class="btn btn-primary">Browse Our Coffee ↓</a>
+          <a href="#location" class="btn btn-ghost">Find Us</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>36</b><span>Years in Business</span></div>
+          <div class="stat"><b>6</b><span>Coffee Varieties</span></div>
+          <div class="stat"><b>100%</b><span>Local Ingredients</span></div>
+        </div>
+      </div>
+      <div class="cup-wrap">
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="slide active"><img src="Images/Mix.jpeg" alt="Coffee menu 1"></div>
+          <div class="slide"><img src="Images/Mix1.jpeg" alt="Coffee menu 2"></div>
+          <div class="slide"><img src="Images/Mix2.jpeg" alt="Coffee menu 3"></div>
+          <div class="dots" id="heroDots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallery">
+    <div class="section-head">
+      <div class="eyebrow">Our Coffee</div>
+      <h2>Six flavors, one origin.</h2>
+      <p>A look at our most-loved drinks. Just browse — take a peek at each one before you stop by to taste it in
+        person.</p>
+    </div>
+
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="hot">☕ Hot</button>
+      <button class="filter-btn" data-filter="iced">🧊 Iced</button>
+    </div>
+
+    <div class="coffee-grid" id="coffeeGrid"></div>
+  </section>
+
+  <section class="section menu-board" id="menu">
+    <div class="section-head">
+      <div class="eyebrow">Full Menu</div>
+      <h2>Coffeehouse Menu</h2>
+      <p>The complete list of our drinks and snacks, prices included.</p>
+    </div>
+
+    <div class="menu-columns">
+      <div>
+        <div class="menu-cat">
+          <h3>Hot Coffee</h3>
+          <div id="menuHot"></div>
+        </div>
+        <div class="menu-cat">
+          <h3>Snacks</h3>
+          <div class="menu-row">
+            <div><span class="mr-name">Homemade Pandesal</span><span class="mr-desc">Three pieces, fresh out of the
+                oven</span></div><span class="mr-price">₱45</span>
+          </div>
+          <div class="menu-row">
+            <div><span class="mr-name">Ensaymada</span><span class="mr-desc">Topped with grated cheese</span></div><span
+              class="mr-price">₱65</span>
+          </div>
+          <div class="menu-row">
+            <div><span class="mr-name">Kutsinta</span><span class="mr-desc">Two pieces, with grated coconut</span></div>
+            <span class="mr-price">₱55</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-cat">
+          <h3>Iced Coffee</h3>
+          <div id="menuIced"></div>
+        </div>
+        <div class="menu-cat">
+          <h3>Add-ons</h3>
+          <div class="menu-row">
+            <div><span class="mr-name">Extra Shot</span><span class="mr-desc">One additional espresso shot</span></div>
+            <span class="mr-price">₱25</span>
+          </div>
+          <div class="menu-row">
+            <div><span class="mr-name">Oat Milk</span><span class="mr-desc">Swap in for regular milk</span></div><span
+              class="mr-price">₱30</span>
+          </div>
+          <div class="menu-row">
+            <div><span class="mr-name">Size Up</span><span class="mr-desc">Regular to large</span></div><span
+              class="mr-price">₱30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="section location" id="location">
+    <div class="section-head">
+      <div class="eyebrow">Visit Us</div>
+      <h2>Where's the coffeehouse?</h2>
+      <p>Come find us in the heart of Lipa City — open every day, from morning to evening.</p>
+    </div>
+
+    <div class="loc-layout">
+      <div class="loc-info">
+        <h3>Location.</h3>
+        <div class="loc-item">
+          <div class="loc-icon">📍</div>
+          <div><b>Address</b><span>Talayan Maguindanao, Philippines</span></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">🕒</div>
+          <div><b>Hours</b><span>Monday–Sunday · 6:00 AM – 9:00 PM</span></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">📞</div>
+          <div><b>Contact</b><a class="loc-link" href="tel:+639170001988">0917 000 1988</a></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">💬</div>
+          <div><b>Facebook Page</b><a class="loc-link" href="https://web.facebook.com/leila.makadatu.2024" target="_blank" rel="noopener">Message us on Facebook</a></div>
+        </div>
+
+      </div>
+      <div class="map-frame">
+       <iframe src="https://www.google.com/maps/embed?pb=!4v1786176645011!6m8!1m7!1sYP2ug99zGgSaOAiDpf07Bw!2m2!1d6.982818594023422!2d124.3630918249919!3f203.88186227129717!4f-12.611655345580616!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="logo"><span class="bean"></span>Hot Coffee&nbsp;&amp;&nbsp;Ice Coffee</div>
+    </div>
+    <div class="cols">
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>Talayan</li>
+          <li>Open: 6AM – 9PM</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul class="follow-list">
+          <li><a href="https://www.facebook.com/YOUR-PAGE-NAME" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/YOUR-USERNAME" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@YOUR-USERNAME" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Hanna.</span><span>Ground with love, Batangas</span></div>
+  </footer>
+
+  <script>
+    /*
+      PHOTOS
+      ------
+      All 6 coffees below already point to images in the "images" folder
+      next to this HTML file. To swap any photo, just replace the file
+      with the same filename, or change the "img" path here.
+    */
+    const MENU = [
+      { id: 'barako', name: 'Kapeng Barako', desc: 'Bold black coffee, ground fresh the day you order.', price: 95, type: 'hot', img: 'Images/Cappuccino.jpeg' },
+      { id: 'cappuccino', name: 'Cappuccino Barako', desc: 'Espresso with steamed milk foam and latte art.', price: 120, type: 'hot', img: 'Images/download (2).jpeg' },
+      { id: 'iced-barako', name: 'Iced Kapeng Barako', desc: 'Chilled barako poured fresh over ice.', price: 115, type: 'iced', img: 'Images/dowload (4).jpeg' },
+      { id: 'caramel', name: 'Salted Caramel Iced Coffee', desc: 'Topped with whipped cream and chocolate chips.', price: 145, type: 'iced', img: 'Images/download (1).jpeg' },
+      { id: 'macchiato', name: 'Iced Caramel Macchiato', desc: 'Layered milk and espresso with a caramel drizzle.', price: 135, type: 'iced', img: 'Images/download (3).jpeg' },
+      { id: 'mocha', name: 'Chocolate Mocha Freeze', desc: 'Blended cold with rich chocolate chunks.', price: 150, type: 'iced', img: 'Images/download.jpeg' },
+    ];
+
+    function peso(n) { return '₱' + n.toLocaleString('en-PH'); }
+
+    function renderGrid(filter = 'all') {
+      const grid = document.getElementById('coffeeGrid');
+      grid.innerHTML = MENU.filter(c => filter === 'all' || c.type === filter).map(c => `
+    <div class="coffee-card">
+      <div class="coffee-photo">
+        <img src="${c.img}" alt="${c.name}" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback" style="display:none;">
+          <div class="icon">${c.type === 'iced' ? '🧊' : '☕'}</div>
+          <span>Add photo at<br>${c.img}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-top-row">
+          <span class="tag ${c.type}">${c.type === 'iced' ? 'Iced' : 'Hot'}</span>
+          <span class="price">${peso(c.price)}</span>
+        </div>
+        <h3>${c.name}</h3>
+        <p>${c.desc}</p>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function renderMenuList() {
+      document.getElementById('menuHot').innerHTML = MENU.filter(c => c.type === 'hot').map(c => `
+    <div class="menu-row">
+      <div><span class="mr-name">${c.name}</span><span class="mr-desc">${c.desc}</span></div>
+      <span class="mr-price">${peso(c.price)}</span>
+    </div>
+  `).join('');
+      document.getElementById('menuIced').innerHTML = MENU.filter(c => c.type === 'iced').map(c => `
+    <div class="menu-row">
+      <div><span class="mr-name">${c.name}</span><span class="mr-desc">${c.desc}</span></div>
+      <span class="mr-price">${peso(c.price)}</span>
+    </div>
+  `).join('');
+    }
+
+    document.getElementById('filterRow').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderGrid(e.target.dataset.filter);
+    });
+
+    renderGrid();
+    renderMenuList();
+
+    /* ---------- HERO IMAGE CAROUSEL (auto-scrolls through slide1, slide2, slide3) ---------- */
+    (function () {
+      const carousel = document.getElementById('heroCarousel');
+      const slides = carousel.querySelectorAll('.slide');
+      const dots = document.getElementById('heroDots').querySelectorAll('span');
+      let current = 0;
+      const intervalMs = 3500;
+
+      function goTo(index) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = index % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+      }
+
+      let timer = setInterval(() => goTo(current + 1), intervalMs);
+
+      // Pause auto-scroll while the user hovers, resume on mouse leave
+      carousel.addEventListener('mouseenter', () => clearInterval(timer));
+      carousel.addEventListener('mouseleave', () => {
+        timer = setInterval(() => goTo(current + 1), intervalMs);
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
